@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Copilot Test</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 50px auto; padding: 20px; }
+        button { background: #0066cc; color: white; padding: 10px 20px; border: none; cursor: pointer; margin: 10px 0; font-size: 16px; }
+        button:hover { background: #0052a3; }
+        .result { background: #f5f5f5; padding: 15px; margin: 15px 0; border-radius: 5px; white-space: pre-wrap; }
+        input, select { padding: 10px; margin: 5px 0; width: 100%; font-size: 14px; }
+        h1 { color: #0066cc; }
+    </style>
+</head>
+<body>
+    <h1>🎓 Career Copilot - Simple Test</h1>
+    
+    <h2>Interview Questions Generator</h2>
+    <select id="company">
+        <option>Google</option>
+        <option>Amazon</option>
+        <option>Microsoft</option>
+    </select>
+    
+    <select id="role">
+        <option>SDE</option>
+        <option>ML Engineer</option>
+        <option>Data Scientist</option>
+    </select>
+    
+    <button onclick="generateQuestions()">🎯 Generate Interview Questions</button>
+    
+    <div id="result" class="result"></div>
+
+    <script>
+        // PASTE YOUR API URL HERE (from config.txt)
+        const API_URL = "https://4psklumjfd.execute-api.ap-south-1.amazonaws.com/prod";
+        
+
+        async function generateQuestions() {
+            const company = document.getElementById('company').value;
+            const role = document.getElementById('role').value;
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = "⏳ Generating questions...";
+            
+            try {
+                const response = await fetch(`${API_URL}/interview`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({company, role})
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `✅ SUCCESS!\n\nCompany: ${data.company}\nRole: ${data.role}\n\n${data.content}`;
+                } else {
+                    resultDiv.innerHTML = `❌ Error: ${data.error}`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `❌ Network Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

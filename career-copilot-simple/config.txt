@@ -1,0 +1,5 @@
+
+BUCKET_NAME=career-copilot-1764742305
+API_URL=https://4psklumjfd.execute-api.ap-south-1.amazonaws.com/prod
+REGION=ap-south-1
+TABLE_NAME=career_copilot_users
